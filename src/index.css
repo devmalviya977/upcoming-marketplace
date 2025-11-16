@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes gradientBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.bg-gradient-animation {
+  background: linear-gradient(-45deg, #6a0dad, #000, #3a1c71, #000);
+  background-size: 300% 300%;
+  animation: gradientBg 10s ease infinite;
+}
+
+
+@font-face {
+  font-family: 'Transducer'; /* The name you used in tailwind.config.js */
+  src: url('/public//fonts/transducer.woff2') format('woff2'),
+       url('/public/fonts/transducer.woff') format('woff'),
+       url('/public/fonts/transducer.ttf') format('truetype'),
+       url('/public/fonts/transducerbold.ttf') format('onlytruetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Hide scrollbar but allow scrolling */
+body {
+  margin: 0;
+  padding: 0;
+  overflow-y: scroll;
+}
+
+body::-webkit-scrollbar {
+  width: 0; /* Removes the scrollbar for WebKit browsers */
+}
+
+body {
+  scrollbar-width: none; /* Removes the scrollbar for Firefox */
+}
+
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+@media (min-width: 1440px) {
+  html {
+    zoom: 1.5;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    zoom: 1.7;
+  }
+}
+
+@media (min-width: 3860px) {
+  html {
+    zoom: 2.5;
+  }
+}
+
+body {
+  font-size: 1.6rem;
+  background: var(--bg);
+}
+
+.container {
+  max-width: 124rem;
+  padding: 4rem 1rem;
+  margin: 0 auto;
+}
+
+.heading {
+  padding: 1rem 0;
+  font-size: 3.5rem;
+  text-align: center;
+}
+
+.ribbon-container {
+  height: 60px;
+  overflow: hidden;
+  background-color: black;
+}
+
+.ribbon-track {
+  display: flex;
+  width: 200%;
+  animation: scrollRibbon 20s linear infinite;
+}
+
+.ribbon-track img {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+@keyframes scrollRibbon {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
